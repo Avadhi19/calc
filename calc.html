@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator Project</title>
+
+<style>
+/* ---------- PAGE BACKGROUND ---------- */
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background:#4f82b5;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+/* ---------- PROJECT DESCRIPTION SECTION ---------- */
+.section{
+    background: linear-gradient(to right, #16232c, #1c2f3a);
+    color:#d3d3d3;
+    padding:40px;
+    width:650px;
+    margin-top:40px;
+}
+
+.section h2{
+    color:#f5b342;
+    letter-spacing:2px;
+    font-size:20px;
+}
+
+.section p{
+    line-height:1.6;
+    font-size:15px;
+}
+
+.section a{
+    color:#4da6ff;
+    text-decoration:none;
+}
+
+/* ---------- CALCULATOR DESIGN ---------- */
+.calculator{
+    background:#d7e3f0;
+    margin:50px 0;
+    padding:25px;
+    border-radius:20px;
+    width:340px;
+}
+
+.display{
+    background:#bcd1e6;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:20px;
+    text-align:right;
+}
+
+.display input{
+    width:100%;
+    border:none;
+    background:transparent;
+    font-size:28px;
+    font-weight:bold;
+    text-align:right;
+    outline:none;
+}
+
+.buttons{
+    display:grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap:12px;
+}
+
+button{
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+    background:#bcd1e6;
+    font-weight:bold;
+}
+
+button.operator{
+    background:#8fb6da;
+}
+
+button.enter{
+    grid-column: span 2;
+    background:#4f82b5;
+    color:white;
+}
+
+button:hover{
+    opacity:0.85;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Calculator UI -->
+<div class="calculator">
+    <div class="display">
+        <input type="text" id="result" readonly>
+    </div>
+
+    <div class="buttons">
+        <button onclick="append('(')">(</button>
+        <button onclick="append(')')">)</button>
+        <button onclick="append('%')" class="operator">%</button>
+        <button onclick="clearDisplay()">clear</button>
+        <button onclick="deleteLast()">del</button>
+
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button onclick="append('/')" class="operator">÷</button>
+        <button onclick="append('Math.sqrt(')" class="operator">√</button>
+
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button onclick="append('*')" class="operator">×</button>
+        <button onclick="append('-')" class="operator">−</button>
+
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button onclick="append('+')" class="operator">+</button>
+        <button onclick="calculate()" class="enter">ENTER</button>
+
+        <button onclick="append('.')">.</button>
+        <button onclick="append('0')">0</button>
+    </div>
+</div>
+
+<script>
+function append(value){
+    document.getElementById("result").value += value;
+}
+
+function clearDisplay(){
+    document.getElementById("result").value = "";
+}
+
+function deleteLast(){
+    let current = document.getElementById("result").value;
+    document.getElementById("result").value = current.slice(0,-1);
+}
+
+function calculate(){
+    try{
+        document.getElementById("result").value =
+            eval(document.getElementById("result").value);
+    } catch{
+        alert("Invalid Expression");
+    }
+}
+</script>
+
+</body>
+</html>
